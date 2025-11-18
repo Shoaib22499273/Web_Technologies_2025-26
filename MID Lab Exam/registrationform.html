@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Tech Connect</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <script>
+        var participants = 0;
+        var virtul=0;
+        var inperson=0;
+        function validateForm() {
+           var name = document.getElementById("fullname").value;
+           var email = document.getElementById("email").value;
+           var company = document.getElementById("company").value;
+           var attendenceVirtual = document.querySelector('input[name="Attendence"][value="Virtual"]');
+           var attendenceInPerson = document.querySelector('input[name="Attendence"][value="In-Person"]');
+           var nameError = document.getElementById("nameError");
+           var emailError = document.getElementById("emailError");
+           var companyError = document.getElementById("CompanyError");
+           var attendenceError = document.getElementById("AttendenceError");
+              let isValid = true;
+           
+            if (name.length < 6 || name.length > 100) {
+                nameError.textContent = "Full Name should be between 6 and 100 characters.";
+                isValid = false;
+            } else {
+                nameError.textContent = "";
+            }
+
+            if (email.length === 0) {
+                emailError.textContent = "Email is required.";
+                isValid = false;
+            } else {
+                const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+                if (!email.match(emailPattern)) {
+                    emailError.textContent = "Invalid email format.";
+                    isValid = false;
+                } else {
+                    emailError.textContent = "";
+                }
+            }
+            
+            if(company)
+            {
+                if ( company.length > 100) {
+                    companyError.textContent = "Company name should be less than 100 characters.";
+                    isValid = false;
+                } else {
+                    companyError.textContent = "";
+                }
+            }
+            else{
+                companyError.textContent = "";
+            }
+
+            if (!attendenceVirtual.checked && !attendenceInPerson.checked) {
+                attendenceError.textContent = "Please select an attendance type.";
+                isValid = false;
+            } else {
+                attendenceError.textContent = "";
+            }
+
+         
+            
+            if (isValid) {
+                participants += 1;
+                
+                 if (attendenceVirtual.checked) {
+                virtul += 1;
+            }
+            if (attendenceInPerson.checked) {
+                inperson += 1;
+            }
+              resetForm();
+               
+            }
+
+          function resetForm() {
+              document.getElementById("fullname").value = "";
+              document.getElementById("email").value = "";
+              document.getElementById("company").value = "";
+              attendenceVirtual.checked = false;
+              attendenceInPerson.checked = false;
+          }
+
+        }
+
+        function toggleAnalytics() {
+    const button = document.getElementById('toggleButton');
+    if (button.innerText === "Show Event Analytics") {
+        button.innerText = "Hide Event Analytics";
+        const analyticsSection = document.getElementById('analyticsSection');
+        analyticsSection.innerHTML =
+         `  <div class="Body">
+            <p class="text-center">Event Analytics</p>
+            <p>Total Participants Registered: ${participants}</p>
+            <p>Virtual Attendance: ${virtul}</p>
+            <p>In-Person Attendance: ${inperson}</p>
+            </div>
+        `;
+    
+    } else {
+        button.innerText = "Show Event Analytics";
+        document.getElementById('analyticsSection').innerHTML = '';
+        
+    }
+}
+
+    </script>
+    <h3>Register for Global Tech Connect</h3>
+    <form class="center-content">
+       
+        <div class="Body">
+        <Table>
+        <tr><td><label >Full Name:</label></td></tr>
+        <tr><td><input type="text" id="fullname" name="fullname" >
+        <small class="error" id="nameError"></small></td></tr>
+        
+        
+        <tr><td><label for="email">Email Address:</label></td></tr>
+        <tr><td><input type="email" id="email" name="email">
+        <small class="error" id="emailError"></small></td></tr>
+        
+        <tr><td><label >Company</label></td></tr>
+        <tr><td><input type="text" id="company" name="company" >
+        <small class="error" id="CompanyError"></small></td></tr>
+       <tr><td><label>Attendence Type</label> </td></tr> 
+       <tr><td><input type="radio" name="Attendence" value="Virtual">Virtual
+        <input type="radio" name="Attendence" value="In-Person">In-Person 
+        <small class="error" id="AttendenceError"></small></td></tr>
+
+       
+        
+        <tr><td><button type="Button" onclick="validateForm()" class="Rbutton">Register</button></td></tr>
+
+
+        </Table>
+        </div>
+
+    </form>
+
+           
+    <form class="center-content">
+        <table>
+    
+        <tr><td><button type="Button" id="toggleButton" onclick="toggleAnalytics()" class="Sbutton">Show Event Analytics</button></td></tr>
+ 
+        
+        
+ 
+    <tr>
+        <td id="analyticsSection">
+        
+        </td>
+        </tr>
+        
+        
+</table>
+
+        
+    </form>
+    
+</body>
+</html>

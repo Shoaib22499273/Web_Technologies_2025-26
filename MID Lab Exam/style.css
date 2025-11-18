@@ -1,0 +1,51 @@
+.Body{
+    background-color:aliceblue;
+    padding: 20px;
+    width: 250px;
+    length: auto;
+    border-radius: 10px;
+    color:cadetblue;
+
+}
+
+.center-content {
+    display: flex;
+    justify-content: center;   
+    align-items: center; 
+    margin: 20px;       
+}
+body {
+    background-color:cadetblue;
+}
+h3 {
+    text-align: center;
+    color:beige;
+}
+.text-center {
+    text-align: center;
+}
+.Rbutton {
+    float: right;
+    background-color:cadetblue;
+    color:black;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.Sbutton {
+    background-color:aliceblue;
+    color:black;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 30px;
+}
+table {
+     display: flex;
+    justify-content: center;   
+    align-items: center; 
+}
+
